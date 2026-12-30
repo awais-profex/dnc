@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04110d">
+<title>Punny Names & DNC Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#eef4ee;--muted:#a7bdb3;--gold:#e9c07a;--gold2:#f7ddb0;--mint:#74d4b8;--bg:#04110d;--glass:rgba(6,24,18,.62);--line:rgba(233,192,122,.22);--line-strong:rgba(233,192,122,.46);--soft:rgba(255,255,255,.1);--hl:#ffd28e;--radius:22px;--shadow:0 30px 70px -24px rgba(0,0,0,.82),inset 0 1px 0 rgba(255,255,255,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--bg)}
+body{min-height:100dvh;color:var(--ink);font:15px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;padding:16px;position:relative;isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:url('bg/desktop.jpg') center/cover no-repeat,url('bg/01.gif') center/cover no-repeat;filter:brightness(.34) saturate(.82);transform:scale(1.01)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(2,10,8,.78),rgba(2,10,8,.48) 45%,rgba(2,10,8,.84)),radial-gradient(100% 80% at 50% 10%,transparent 20%,rgba(2,10,8,.48))}
+::selection{background:var(--gold);color:#1b1305}
+a{color:inherit}
+.app{max-width:1600px;margin:0 auto 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--line);border-top-color:rgba(255,240,210,.38);border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent 40%),var(--glass);box-shadow:var(--shadow);backdrop-filter:blur(22px) saturate(145%)}
+.brand{display:flex;align-items:center;gap:12px;min-width:210px}
+.brand-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--gold);font:700 19px 'Fraunces',serif;background:radial-gradient(circle at 32% 28%,#2c7a63,#0a3025 70%);border:1px solid var(--line-strong)}
+.brand h1{font:600 clamp(1.1rem,2vw,1.45rem)/1.1 'Fraunces',Georgia,serif;letter-spacing:-.02em}
+.brand small{display:block;margin-top:5px;color:var(--gold);font:500 9px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
+.search-area{margin-left:auto;display:flex;gap:8px;flex:1 1 360px;max-width:650px}
+.search-wrap{position:relative;flex:1}
+.search-wrap:before{content:"⌕";position:absolute;left:13px;top:7px;color:var(--muted);font-size:22px}
+input{width:100%;padding:11px 14px 11px 38px;border-radius:12px;border:1px solid var(--soft);background:rgba(0,0,0,.25);color:var(--ink);font:13px 'Atkinson Hyperlegible',sans-serif;outline:none}
+input::placeholder{color:var(--muted)}
+input:focus{border-color:var(--line-strong);box-shadow:0 0 0 3px rgba(233,192,122,.08)}
+button{border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:rgba(255,255,255,.05);color:var(--ink);font:700 12px 'Atkinson Hyperlegible',sans-serif;cursor:pointer;transition:.18s}
+button:hover{border-color:var(--line-strong);background:rgba(255,255,255,.1);color:var(--gold2)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#searchBtn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1b1305;border-color:transparent}
+#searchStatus{max-width:1600px;margin:-5px auto 12px;padding:0 4px;color:var(--muted);font-size:12px;min-height:18px}
+main{max-width:1600px;margin:auto;display:grid;grid-template-columns:minmax(220px,265px) minmax(0,1fr) minmax(285px,350px);gap:16px;align-items:stretch}
+.col{min-width:0;min-height:calc(100dvh - 130px);max-height:calc(100dvh - 130px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px;border:1px solid var(--line);border-top-color:rgba(255,240,210,.34);border-radius:var(--radius);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.015) 42%,transparent 75%),var(--glass);box-shadow:var(--shadow);backdrop-filter:blur(7px) saturate(140%)}
+.col::-webkit-scrollbar{width:5px}.col::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:99px}.col::-webkit-scrollbar-track{background:transparent}
+h2{display:flex;align-items:center;gap:8px;margin-bottom:15px;color:var(--gold);font:700 10px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
+h2:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+/* Left links: copied from FE-Theevioo's link-card treatment. */
+.link{position:relative;display:flex;flex-direction:column;gap:3px;padding:12px 34px 12px 13px;border:1px solid rgba(255,255,255,.1);border-radius:14px;margin-bottom:9px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;background:rgba(255,255,255,.035);transition:border-color .18s,background .18s,transform .18s}
+.link small{color:var(--muted);font-weight:400;font-size:11.5px;letter-spacing:.02em}
+.link:after{content:'↗';position:absolute;right:12px;top:12px;color:var(--muted);opacity:.5;font-size:13px}
+.link:hover{border-color:var(--line-strong);background:rgba(255,255,255,.075);transform:translateX(2px)}
+.link:hover:after{color:var(--gold);opacity:1}
+.center-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.center-head p{color:var(--muted);font-size:12px;margin:-5px 0 16px}
+.name-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.name-item{position:relative;display:flex;align-items:center;gap:10px;min-height:47px;padding:9px 8px;border-top:1px solid rgba(255,255,255,.085);font:600 15px 'Fraunces',Georgia,serif;letter-spacing:.005em;cursor:help}
+.name-item:before{content:attr(data-num);color:var(--gold);opacity:.65;font:10px 'JetBrains Mono',monospace}
+.name-item b{font-weight:600}
+.name-item:hover b,.name-item:focus b{color:var(--gold2);text-decoration:underline;text-decoration-color:rgba(233,192,122,.65);text-underline-offset:4px}
+.tip{position:absolute;z-index:5;left:34px;top:calc(100% - 3px);width:min(290px,calc(100vw - 70px));padding:10px 12px;border:1px solid var(--line-strong);border-radius:12px;background:rgba(4,17,13,.97);box-shadow:0 14px 35px rgba(0,0,0,.45);font:12px/1.45 'Atkinson Hyperlegible',sans-serif;color:var(--ink);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s,transform .16s,visibility .16s;pointer-events:none}
+.tip strong{color:var(--gold2)}
+.name-item:hover .tip,.name-item:focus .tip,.name-item:focus-within .tip{opacity:1;visibility:visible;transform:translateY(0)}
+.name-item:nth-child(2n) .tip{left:auto;right:0}
+.empty{display:none;grid-column:1/-1;padding:18px 8px;color:var(--muted);font-size:13px}
+.dnc-group{margin-bottom:20px}
+.group-label{display:flex;align-items:center;gap:8px;margin:2px 0 10px;color:var(--gold);font:700 10px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.group-label:after{content:"";height:1px;flex:1;background:var(--line)}
+.dnc-item{display:grid;grid-template-columns:18px 1fr;gap:9px;padding:10px 9px;margin-bottom:7px;border:1px solid rgba(255,255,255,.085);border-radius:12px;background:rgba(255,255,255,.025)}
+.status{font:700 13px 'JetBrains Mono',monospace;line-height:1.5;text-align:center;color:var(--mint)}
+.status.no{color:#d69b83}
+.dnc-item strong{display:block;color:var(--ink);font-size:12.5px;letter-spacing:.02em}
+.dnc-item p{margin-top:3px;color:var(--muted);font-size:11.5px;line-height:1.45}
+b.hl{color:var(--hl);font-weight:700;background:linear-gradient(transparent 68%,rgba(233,192,122,.22) 0);padding:0 1px;border-radius:2px}
+.footnote{margin-top:14px;padding:10px 11px;border-left:2px solid var(--line-strong);color:var(--muted);font-size:11px;line-height:1.5}
+@media(max-width:1050px){main{grid-template-columns:minmax(190px,230px) minmax(0,1fr)}#dnc{grid-column:1/-1;min-height:auto;max-height:none}.col{min-height:0;max-height:75vh}}
+@media(max-width:700px){body{padding:10px}body:before{background-image:url('bg/mobile.jpg')} .app{padding:11px;gap:12px}.brand{min-width:0}.search-area{flex-basis:100%;max-width:none;margin:0}.search-area button{padding:9px 12px}main{display:flex;flex-direction:column;gap:12px}.col{max-height:none;min-height:0;padding:15px}#center{order:1}#dnc{order:2}#left{order:3}.name-grid{column-gap:10px}.name-item{font-size:14px;min-height:45px}.tip{width:min(270px,calc(100vw - 60px))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<header class="app">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">P!</div>
+    <div><h1>Punny Names</h1><small>Sound-alikes · Wordplay · Innuendos</small></div>
+  </div>
+  <form class="search-area" id="searchForm" role="search">
+    <div class="search-wrap"><input id="nameSearch" type="search" autocomplete="off" placeholder="Search a name… e.g. Mike Hunt" aria-label="Search a prank name"></div>
+    <button id="searchBtn" type="submit">Search ↗</button>
+  </form>
+</header>
+<div id="searchStatus" role="status" aria-live="polite">Hover over any name to reveal its hidden phrase and meaning.</div>
+
+<main>
+  <aside class="col" id="left" aria-label="Links">
+    <h2>Links</h2>
+    <nav id="links">
+      <a class="link" href="about:blank" target="_blank" rel="noopener">All Product Knowledge about Final Expense<small>Page coming soon</small></a>
+      <a class="link" href="about:blank" target="_blank" rel="noopener">All Product Knowledge about Medicare<small>Page coming soon</small></a>
+      <a class="link" href="about:blank" target="_blank" rel="noopener">Learn everything about FE Closing<small>Page coming soon</small></a>
+      <a class="link" href="about:blank" target="_blank" rel="noopener">Learn everything about Medicare Closing<small>Page coming soon</small></a>
+      <a class="link" href="about:blank" target="_blank" rel="noopener">Go to Closing for FE (Swiss Knife)<small>Page coming soon</small></a>
+    </nav>
+  </aside>
+
+  <section class="col" id="center" aria-label="Punny and innuendo names">
+    <div class="center-head"><h2>Names archive</h2></div>
+    <p style="color:var(--muted);font-size:12px;margin:-5px 0 15px">Two-column index · Hover or focus a name for its real phrase.</p>
+    <div class="name-grid" id="nameGrid">
+      <div class="empty" id="emptyState">No matching names in this list. Use Search to check the phrase on Google.</div>
+    </div>
+  </section>
+
+  <aside class="col" id="dnc" aria-label="Types of DNC">
+    <h2>Types of DNC</h2>
+    <section class="dnc-group">
+      <div class="group-label">Registered · On USPeopleSearch</div>
+      <article class="dnc-item"><span class="status" aria-label="Registered category">✓</span><div><strong>State DNC</strong><p>Number appears on a <b class="hl">state-level Do Not Call registry</b>; telemarketing rules for that state apply.</p></div></article>
+      <article class="dnc-item"><span class="status" aria-label="Registered category">✓</span><div><strong>Federal DNC</strong><p>Number appears on the <b class="hl">National Do Not Call Registry</b>, maintained by the FTC.</p></div></article>
+      <article class="dnc-item"><span class="status no" aria-label="Not a government DNC registry">×</span><div><strong>Blacklisted</strong><p>Flagged on an internal or third-party <b class="hl">blocklist</b>; this is not itself a government DNC registry.</p></div></article>
+      <article class="dnc-item"><span class="status no" aria-label="Not a government DNC registry">×</span><div><strong>Litigator</strong><p>A person flagged as likely to <b class="hl">pursue legal action</b> over unwanted calls; treat the concern seriously and follow compliance procedures.</p></div></article>
+    </section>
+    <section class="dnc-group">
+      <div class="group-label">Judgement · Identify during the call</div>
+      <article class="dnc-item"><span class="status no" aria-label="Call judgement, not registry">×</span><div><strong>Abusive DNC</strong><p>The person uses <b class="hl">abusive or threatening language</b> and asks not to be contacted.</p></div></article>
+      <article class="dnc-item"><span class="status no" aria-label="Call judgement, not registry">×</span><div><strong>Requesting DNC</strong><p>The person directly <b class="hl">asks to be placed on your Do Not Call list</b>.</p></div></article>
+      <article class="dnc-item"><span class="status no" aria-label="Call judgement, not registry">×</span><div><strong>Claiming DNC</strong><p>The person says their number is already on a <b class="hl">state or federal DNC registry</b>.</p></div></article>
+      <article class="dnc-item"><span class="status no" aria-label="Call judgement, not registry">×</span><div><strong>Smart DNC</strong><p>An internal call label for someone who appears to be <b class="hl">deliberately prolonging or derailing the call</b>; use objective notes, not assumptions.</p></div></article>
+    </section>
+    <p class="footnote">The four “Judgement” labels are internal call classifications, not official government registry types. A direct do-not-call request should be recorded and honored under your organization’s compliance process.</p>
+  </aside>
+</main>
+
+<script>
+const names = [
+  ["Mike Hunt","My cunt — a vulgar sound-alike phrase; commonly used as a prank name."],
+  ["Jack Meoff","Jack me off — a crude sexual phrase disguised as a name."],
+  ["Ben Dover","Bend over — a suggestive phrase when spoken aloud."],
+  ["Hugh Jass","Huge ass — a body-related joke created by the pronunciation."],
+  ["Anita Bath","I need a bath — an ordinary sentence hidden in a name."],
+  ["Seymour Butts","See more butts — a cheeky phrase based on the sound of the name."],
+  ["Amanda Hugginkiss","A man to hug and kiss — a deliberately awkward sound-alike joke."],
+  ["Al Coholic","Alcoholic — the name sounds like the word for a person with alcohol dependence."],
+  ["Ivana Tinkle","I wanna tinkle — a childish bathroom-humour phrase."],
+  ["Drew Peacock","Drew peacock — sounds like “droopy cock,” a crude double entendre."],
+  ["Phil McCracken","Fill my crack in — a crude phrase hidden in the name."],
+  ["Pat Myback","Pat my back — a simple phrase disguised as a name."],
+  ["Eileen Dover","I lean over — a suggestive sound-alike phrase."],
+  ["Harry Azcrac","Hairy ass-crack — a deliberately vulgar sound-based joke."],
+  ["Willie Stroker","A play on “willy” and “stroker,” implying a sexual joke."],
+  ["Moe Lester","Sounds like “molester,” a serious term for sexual abuse; not a harmless label."],
+  ["Barry McCockiner","A crude play on “cock” embedded in a surname-like phrase."],
+  ["Oliver Clothesoff","All of your clothes off — a suggestive phrase when spoken aloud."],
+  ["Ima Pigg","“I'm a pig” — a self-deprecating phrase disguised as a name."],
+  ["Rusty Bedsprings","A suggestive reference to noisy or active bedsprings."],
+  ["Crystal Clear","“Crystal clear” — a real phrase used as a playful literal name."],
+  ["Justin Time","“Just in time” — a harmless phrase-name pun."],
+  ["Paige Turner","“Page-turner” — a book-related pun."],
+  ["Ella Vator","“Elevator” — a sound-alike name."],
+  ["Barb Dwyer","“Barbed wire” — a sound-alike name."],
+  ["Stan Still","“Stand still” — a phrase disguised as a name."],
+  ["Terry Aki","“Teriyaki” — a food-word sound-alike."],
+  ["Cole Kutz","“Cold cuts” — a deli-food sound-alike."],
+  ["Chris P. Bacon","“Crispy bacon” — a food pun."],
+  ["Sue Flay","“Soufflé” — a culinary sound-alike."],
+  ["Dustin Beaver","A name that sounds like “dusty beaver,” an adult double entendre."],
+  ["Brock Lee","“Broccoli” — a vegetable sound-alike."],
+  ["Gene Poole","“Gene pool” — a phrase-name pun."],
+  ["Rick O'Shea","“Ricochet” — a sound-alike name."],
+  ["Art Major","“Art major” — a playful literal name."],
+  ["Lois Price","“Low price” — a sound-alike phrase."]
+];
+
+const grid = document.getElementById('nameGrid');
+const empty = document.getElementById('emptyState');
+const status = document.getElementById('searchStatus');
+const input = document.getElementById('nameSearch');
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g,'');
+names.forEach(([name,meaning],i)=>{
+  const item=document.createElement('div');
+  item.className='name-item';
+  item.tabIndex=0;
+  item.dataset.name=name;
+  item.dataset.search=norm(name);
+  const num=String(i+1).padStart(2,'0');
+  const label=document.createElement('b'); label.textContent=name;
+  const tip=document.createElement('span'); tip.className='tip';
+  const strong=document.createElement('strong'); strong.textContent=name+' = ';
+  tip.append(strong,document.createTextNode(meaning));
+  item.dataset.num=num;
+  item.append(label,tip);
+  grid.insertBefore(item,empty);
+});
+
+function filterNames(query){
+  const q=norm(query);
+  let matches=0;
+  grid.querySelectorAll('.name-item').forEach(item=>{
+    const show=!q||item.dataset.search.includes(q)||norm(item.querySelector('.tip').textContent).includes(q);
+    item.hidden=!show;
+    if(show)matches++;
+  });
+  empty.style.display=matches?'none':'block';
+  return matches;
+}
+input.addEventListener('input',()=>{
+  const q=input.value.trim();
+  const count=filterNames(q);
+  if(!q)status.textContent='Hover over any name to reveal its hidden phrase and meaning.';
+  else if(count===1)status.textContent='A matching entry is in the archive. Hover over it to see the meaning.';
+  else if(count>1)status.textContent=count+' matching entries in the archive.';
+  else status.textContent='Not in this list. Press Search to look it up on Google.';
+});
+document.getElementById('searchForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=input.value.trim();
+  if(!q){status.textContent='Type a name first.';input.focus();return;}
+  const count=filterNames(q);
+  const exact=names.find(([name])=>norm(name)===norm(q));
+  if(exact){
+    status.textContent='Found: '+exact[0]+' — '+exact[1];
+    const item=[...grid.querySelectorAll('.name-item')].find(el=>el.dataset.name===exact[0]);
+    item.focus({preventScroll:true});
+    item.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  if(count){
+    status.textContent='Showing '+count+' related entr'+(count===1?'y':'ies')+'. For an exact check, search the full name.';
+    return;
+  }
+  const query="Is '"+q+"' a Punny/Innuendo Name?";
+  window.open('https://www.google.com/search?q='+encodeURIComponent(query),'_blank','noopener');
+  status.textContent='Opened Google search for: '+query;
+});
+</script>
+</body>
+</html>
